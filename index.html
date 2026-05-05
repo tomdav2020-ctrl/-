@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="אורן רותם שיפוצים – 35 שנות ניסיון בשיפוצים כלליים. ביצוע מושלם מהיסוד ועד הסוף. קבלת הצעת מחיר חינם.">
+  <title>אורן רותם שיפוצים | 35 שנות ניסיון בשיפוצים כלליים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      direction: rtl; text-align: right;
+      overflow-x: hidden; line-height: 1.65;
+      color: #111; background: #fff;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; }
+
+    /* ── Tokens ── */
+    :root {
+      --black:    #111111;
+      --dark:     #161616;
+      --dark2:    #202020;
+      --dark3:    #2a2a2a;
+      --white:    #ffffff;
+      --off:      #f5f5f5;
+      --gray:     #888;
+      --border-d: #2a2a2a;
+      --border-l: #e5e5e5;
+      --orange:   #e8552a;
+      --orange-l: #ff7b4f;
+      --radius:   12px;
+      --ease:     cubic-bezier(.4,0,.2,1);
+      --t:        all .3s var(--ease);
+    }
+
+    /* ── Util ── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .center { text-align: center; }
+    .center .sub { margin-inline: auto; }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(232,85,42,.35);
+      color: var(--orange);
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .tag.on-dark { border-color: rgba(232,85,42,.5); }
+
+    .heading {
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 900; line-height: 1.18;
+      color: var(--dark); margin-bottom: 14px;
+    }
+    .heading.white { color: #fff; }
+    .sub {
+      font-size: clamp(15px, 1.6vw, 17px);
+      color: var(--gray); line-height: 1.75; max-width: 560px;
+    }
+    .sub.white { color: rgba(255,255,255,.6); }
+    .sec-head { margin-bottom: 56px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px;
+      font-family: 'Heebo', sans-serif; font-size: 15px; font-weight: 700;
+      cursor: pointer; border: none; transition: var(--t); white-space: nowrap;
+    }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: #cc4420; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,85,42,.4); }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-wa:hover { background: #1dba57; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.4); }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+    .btn-outline:hover { background: #fff; color: var(--dark); }
+    .btn-outline-d { background: transparent; color: var(--dark); border: 1.5px solid #ccc; }
+    .btn-outline-d:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .btn-lg { padding: 17px 34px; font-size: 17px; }
+
+    /* ══════════════════════
+       NAV
+    ══════════════════════ */
+    .nav {
+      position: fixed; top: 0; inset-inline: 0; z-index: 9000;
+      padding: 16px 0; transition: var(--t);
+      background: #ffffff;
+      box-shadow: 0 1px 0 rgba(0,0,0,.07);
+    }
+    .nav.scrolled {
+      padding: 12px 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,.1);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+
+    /* Logo */
+    .nav-logo-wrap { display: flex; align-items: center; }
+    .nav-logo-img {
+      height: 114px; width: auto; object-fit: contain; display: block;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    /* Fallback text logo */
+    .nav-logo-text {
+      display: none; align-items: center; gap: 10px;
+    }
+    .nav-logo-text-icon {
+      width: 40px; height: 40px;
+      background: var(--orange); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff;
+    }
+    .nav-logo-text-copy strong {
+      display: block; font-size: 16px; font-weight: 900;
+      color: var(--dark); line-height: 1.1;
+    }
+    .nav-logo-text-copy span { font-size: 12px; color: var(--gray); }
+
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .nav-tel {
+      font-size: 14px; font-weight: 700; color: var(--dark);
+      transition: var(--t);
+    }
+    .nav-tel:hover { color: var(--orange); }
+
+    @media (max-width: 600px) { .nav-tel { display: none; } }
+
+    /* ══════════════════════
+       HERO  — white/light
+    ══════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; overflow: hidden;
+    }
+
+    /* Wide orange glow across full top of hero */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 140% 55% at 50% -8%, rgba(232,85,42,.13) 0%, transparent 62%),
+        radial-gradient(ellipse 80%  38% at 50% -4%, rgba(255,200,80,.07) 0%, transparent 50%),
+        linear-gradient(180deg, #fff 0%, #faf8f6 100%);
+    }
+
+    /* Subtle dot-noise texture overlay */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,.08) 1px, transparent 0);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    /* Orange accent top bar */
+    .hero-topbar {
+      position: absolute; top: 0; inset-inline: 0; height: 4px;
+      background: linear-gradient(to left, transparent 0%, var(--orange) 40%, var(--orange) 60%, transparent 100%);
+    }
+
+    /* Thin bottom separator */
+    .hero-line {
+      position: absolute; bottom: 0; inset-inline: 0; height: 1px;
+      background: linear-gradient(to left, transparent, #e0e0e0, transparent);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      width: 100%; padding: 140px 0 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,85,42,.08);
+      border: 1px solid rgba(232,85,42,.25);
+      color: var(--orange);
+      padding: 8px 20px; border-radius: 100px;
+      font-size: 14px; font-weight: 700;
+      margin-bottom: 28px;
+      animation: fadeUp .5s var(--ease) .05s both;
+    }
+
+    .hero-h1 {
+      font-size: clamp(34px, 5.5vw, 74px);
+      font-weight: 900; line-height: 1.1; color: var(--dark);
+      max-width: 1050px; margin: 0 auto 22px;
+      animation: fadeUp .5s var(--ease) .15s both;
+    }
+    .hero-h1 .hl { color: var(--orange); }
+
+    .hero-lead {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: #666; line-height: 1.75;
+      max-width: 580px; margin: 0 auto 38px;
+      animation: fadeUp .5s var(--ease) .25s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 52px;
+      animation: fadeUp .5s var(--ease) .35s both;
+    }
+
+    /* 4 benefit pills — dark on white bg */
+    .hero-pills {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .5s var(--ease) .45s both;
+    }
+    .hero-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      padding: 12px 22px; border-radius: 100px;
+      color: #333; font-size: 14px; font-weight: 600;
+      transition: var(--t);
+    }
+    .hero-pill:hover {
+      background: rgba(232,85,42,.07);
+      border-color: rgba(232,85,42,.3);
+      color: var(--orange);
+    }
+    .pill-icon { font-size: 18px; }
+
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      color: #bbb; font-size: 11px; text-align: center;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    .scroll-cue svg { width: 20px; height: 20px; display: block; margin: 4px auto 0; }
+
+    /* Dot texture on white/off-white sections */
+    .testi, .services { position: relative; }
+    .testi::before, .services::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,.07) 1px, transparent 0);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    .testi .container, .services .container { position: relative; z-index: 1; }
+
+    /* ══════════════════════
+       TRUST BAR
+    ══════════════════════ */
+    .trust { background: var(--dark2); padding: 64px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .trust-card { text-align: center; padding: 24px 16px; }
+    .trust-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(232,85,42,.1);
+      border: 1px solid rgba(232,85,42,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin: 0 auto 16px;
+    }
+    .trust-title { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .trust-desc { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.6; }
+
+    /* ══════════════════════
+       SERVICES
+    ══════════════════════ */
+    .services { background: var(--off); }
+    .svc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .svc-card {
+      background: #fff; border: 1px solid var(--border-l);
+      border-radius: var(--radius); padding: 24px 20px;
+      transition: var(--t); cursor: default;
+    }
+    .svc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.1);
+      border-color: var(--orange);
+    }
+    .svc-icon {
+      width: 50px; height: 50px;
+      background: rgba(232,85,42,.08);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 14px;
+    }
+    .svc-name { font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .svc-desc { font-size: 12px; color: var(--gray); }
+
+    /* CTA card */
+    .svc-cta {
+      background: var(--black);
+      border-color: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .svc-cta:hover { border-color: var(--orange); }
+    .svc-cta .svc-name { color: #fff; }
+    .svc-cta .svc-desc { color: rgba(255,255,255,.5); margin-bottom: 14px; }
+
+    /* ══════════════════════
+       ADVANTAGE
+    ══════════════════════ */
+    .adv { background: #fff; }
+    .adv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .adv-list { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+    .adv-item { display: flex; gap: 16px; align-items: flex-start; }
+    .adv-icon {
+      min-width: 44px; height: 44px;
+      background: var(--orange); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #fff; margin-top: 2px;
+    }
+    .adv-title { font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .adv-desc { font-size: 13.5px; color: var(--gray); line-height: 1.65; }
+
+    /* Image side */
+    .adv-imgs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 220px 220px; gap: 10px;
+      position: relative;
+    }
+    .adv-img {
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--off);
+    }
+    .adv-img:first-child { grid-row: span 2; }
+    .adv-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+    .adv-img:hover img { transform: scale(1.04); }
+    /* Fallback colours */
+    .adv-img.p1 { background: linear-gradient(135deg,#7a6448,#b08050); }
+    .adv-img.p2 { background: linear-gradient(135deg,#2a2a2a,#555); }
+    .adv-img.p3 { background: linear-gradient(135deg,#1a2744,#3a5080); }
+
+    .adv-badge {
+      position: absolute; bottom: -18px; left: -18px;
+      background: var(--orange); color: #fff;
+      border-radius: var(--radius); padding: 18px 22px;
+      box-shadow: 0 8px 28px rgba(232,85,42,.45); z-index: 1;
+    }
+    .adv-badge-num { font-size: 40px; font-weight: 900; line-height: 1; }
+    .adv-badge-lbl { font-size: 12px; opacity: .9; margin-top: 2px; }
+
+    /* ══════════════════════
+       GALLERY
+    ══════════════════════ */
+    .gallery { background: var(--black); }
+    .gallery .heading { color: #fff; }
+    .gallery .sub { color: rgba(255,255,255,.45); }
+    .gallery .tag { border-color: rgba(232,85,42,.4); color: var(--orange-l); }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 320px;
+      gap: 12px;
+    }
+    /* Layout spans – 13 images */
+    .gi:nth-child(1)  { grid-column: span 2; }   /* light wood – wide */
+    .gi:nth-child(7)  { grid-column: span 2; }   /* brick wall – wide */
+    .gi:nth-child(11) { grid-column: span 2; }   /* gray cement room – wide */
+    .gi:nth-child(13) { grid-column: span 3; grid-row: span 1; height: 300px; } /* basketball wide */
+
+    .gi {
+      border-radius: 14px; overflow: hidden;
+      position: relative; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,.45);
+      transition: var(--t);
+    }
+    .gi:hover {
+      border-color: var(--orange);
+      box-shadow: 0 8px 32px rgba(232,85,42,.3);
+    }
+    .gi-inner {
+      width: 100%; height: 100%;
+      transition: transform .5s var(--ease);
+    }
+    .gi:hover .gi-inner { transform: scale(1.05); }
+    .gi-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Fallback placeholder colours */
+    .gi-inner.c1  { background: linear-gradient(135deg,#8b7355,#b5935a); }
+    .gi-inner.c2  { background: linear-gradient(135deg,#232b38,#4a5568); }
+    .gi-inner.c3  { background: linear-gradient(135deg,#1e2a1e,#3a5538); }
+    .gi-inner.c4  { background: linear-gradient(135deg,#3a2e24,#7d6146); }
+    .gi-inner.c5  { background: linear-gradient(135deg,#e8e4de,#c8bfb3); }
+    .gi-inner.c6  { background: linear-gradient(135deg,#4a3728,#8b6540); }
+    .gi-inner.c7  { background: linear-gradient(135deg,#6b5d3f,#a08050); }
+    .gi-inner.c8  { background: linear-gradient(135deg,#3a2020,#6b3030); }
+    .gi-inner.c9  { background: linear-gradient(135deg,#e8ddd0,#d0c0a8); }
+    .gi-inner.c10 { background: linear-gradient(135deg,#1a2744,#2c4a8a); }
+    .gi-inner.c11 { background: linear-gradient(135deg,#3a3a3a,#666); }
+    .gi-inner.c12 { background: linear-gradient(135deg,#c84820,#e86830); }
+    .gi-inner.c13 { background: linear-gradient(135deg,#d04010,#f07030); }
+
+    .gi-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 50%);
+      opacity: 0; transition: opacity .3s ease;
+      display: flex; align-items: flex-end; padding: 18px;
+    }
+    .gi:hover .gi-overlay { opacity: 1; }
+    .gi-label { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .3px; }
+
+    /* hover label overlay only – border handled on .gi itself */
+
+    /* ══════════════════════
+       PROCESS
+    ══════════════════════ */
+    .process { background: var(--off); }
+    .proc-steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 40px; position: relative;
+    }
+    .proc-steps::before {
+      content: '';
+      position: absolute; top: 40px;
+      right: calc(16.67% + 20px); left: calc(16.67% + 20px);
+      height: 2px; background: linear-gradient(to left, var(--orange), var(--orange-l));
+    }
+    .proc-step { text-align: center; position: relative; z-index: 1; }
+    .proc-num {
+      width: 80px; height: 80px;
+      background: var(--dark); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 900; color: #fff;
+      margin: 0 auto 22px;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 3px var(--orange);
+    }
+    .proc-title { font-size: 19px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .proc-desc { font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+
+    /* ══════════════════════
+       TESTIMONIALS
+    ══════════════════════ */
+    .testi { background: #fff; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .testi-card {
+      border: 1px solid var(--border-l); border-radius: var(--radius);
+      padding: 28px; transition: var(--t);
+    }
+    .testi-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,.08); transform: translateY(-3px); }
+    .testi-quote { font-size: 52px; color: var(--orange); line-height: .35; font-family: serif; margin-bottom: 14px; }
+    .testi-stars { color: #f59e0b; font-size: 16px; margin-bottom: 12px; }
+    .testi-text { font-size: 14px; color: #666; line-height: 1.75; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--dark); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 800; color: var(--dark); }
+    .testi-loc { font-size: 12px; color: var(--gray); }
+
+    /* ══════════════════════
+       FINAL CTA
+    ══════════════════════ */
+    .cta-section {
+      background: var(--black); padding: 108px 0;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(232,85,42,.1) 0%, transparent 60%);
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-h2 {
+      font-size: clamp(28px, 4vw, 54px);
+      font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 14px;
+    }
+    .cta-sub {
+      font-size: clamp(15px, 1.7vw, 18px);
+      color: rgba(255,255,255,.55); max-width: 500px;
+      margin: 0 auto 46px; line-height: 1.7;
+    }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .cta-tel { color: rgba(255,255,255,.45); font-size: 14px; }
+    .cta-tel a { color: var(--orange-l); font-weight: 800; font-size: 21px; }
+    .cta-trust {
+      display: flex; gap: 24px; justify-content: center;
+      flex-wrap: wrap; margin-top: 48px;
+    }
+    .cta-trust-item {
+      color: rgba(255,255,255,.4); font-size: 13px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cta-trust-item span { color: var(--orange); font-size: 14px; }
+
+    /* ══════════════════════
+       FOOTER
+    ══════════════════════ */
+    .footer {
+      background: #111111; padding: 40px 0; text-align: center;
+    }
+    .footer-logo { margin-bottom: 14px; }
+    .footer-logo img {
+      height: 200px; margin: 0 auto;
+      filter: invert(1) contrast(1.1);
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .footer-text { color: rgba(255,255,255,.3); font-size: 13px; line-height: 1.65; }
+    .footer-links {
+      display: flex; gap: 20px; justify-content: center; margin-top: 14px;
+    }
+    .footer-links a { color: rgba(255,255,255,.35); font-size: 13px; transition: color .2s; }
+    .footer-links a:hover { color: var(--orange-l); }
+    .footer-divider {
+      width: 40px; height: 2px;
+      background: var(--orange); margin: 16px auto;
+    }
+
+    /* ══════════════════════
+       FLOATING WHATSAPP
+    ══════════════════════ */
+    .float-wa {
+      position: fixed; bottom: 24px; left: 24px;
+      width: 58px; height: 58px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; z-index: 9999;
+      box-shadow: 0 4px 18px rgba(37,211,102,.55);
+      transition: var(--t);
+      animation: waPulse 2.5s ease-in-out infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    .float-wa svg { width: 28px; height: 28px; }
+
+    /* ══════════════════════
+       LIGHTBOX
+    ══════════════════════ */
+    .lb {
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(0,0,0,.92);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease;
+      backdrop-filter: blur(6px);
+    }
+    .lb.open { opacity: 1; pointer-events: all; }
+
+    .lb-img-wrap {
+      position: relative; max-width: 92vw; max-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-img {
+      max-width: 92vw; max-height: 88vh;
+      object-fit: contain; border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.8);
+      transform: scale(.92); transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .lb.open .lb-img { transform: scale(1); }
+
+    .lb-caption {
+      position: absolute; bottom: -42px; left: 0; right: 0;
+      text-align: center; color: rgba(255,255,255,.65);
+      font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    }
+
+    .lb-close {
+      position: fixed; top: 22px; left: 28px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 22px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s;
+      z-index: 100000;
+    }
+    .lb-close:hover { background: rgba(232,85,42,.7); }
+
+    .lb-arrow {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s; z-index: 100000;
+    }
+    .lb-arrow:hover { background: rgba(232,85,42,.7); }
+    .lb-prev { right: 20px; }
+    .lb-next { left: 20px; }
+
+    .lb-counter {
+      position: fixed; top: 28px; right: 50%; transform: translateX(50%);
+      color: rgba(255,255,255,.5); font-size: 13px; font-weight: 600;
+      z-index: 100000;
+    }
+
+    /* ══════════════════════
+       SCROLL REVEAL
+    ══════════════════════ */
+    .r { opacity: 0; transform: translateY(32px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .r.in { opacity: 1; transform: none; }
+
+    /* ══════════════════════
+       KEYFRAMES
+    ══════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%     { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 18px rgba(37,211,102,.55); }
+      50%     { box-shadow: 0 4px 28px rgba(37,211,102,.8), 0 0 0 8px rgba(37,211,102,.12); }
+    }
+
+    /* ══════════════════════
+       RESPONSIVE
+    ══════════════════════ */
+    @media (max-width: 1024px) {
+      .svc-grid { grid-template-columns: repeat(3,1fr); }
+      .adv-grid { grid-template-columns: 1fr; gap: 48px; }
+      .adv-imgs { display: none; }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 68px 0; }
+      .svc-grid { grid-template-columns: repeat(2,1fr); }
+      .proc-steps { grid-template-columns: 1fr; }
+      .proc-steps::before { display: none; }
+      .gal-grid { grid-template-columns: repeat(2,1fr); }
+      .gi:nth-child(1)  { grid-column: span 2; }
+      .gi:nth-child(7)  { grid-column: span 1; }
+      .gi:nth-child(11) { grid-column: span 2; }
+      .gi:nth-child(13) { grid-column: span 2; height: 220px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .nav-actions .btn { display: none; }
+    }
+    @media (max-width: 480px) {
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .hero-pill { padding: 10px 16px; font-size: 13px; }
+      .gal-grid { grid-template-columns: 1fr; }
+      .gi:nth-child(1), .gi:nth-child(7),
+      .gi:nth-child(11), .gi:nth-child(13) { grid-column: span 1; }
+      .gi { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo-wrap">
+      <img class="nav-logo-img"
+           src="logo.png"
+           alt="אורן רותם שיפוצים"
+           onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='flex'">
+    </div>
+    <div class="nav-logo-text" id="logo-fb">
+      <div class="nav-logo-text-icon">🔧</div>
+      <div class="nav-logo-text-copy">
+        <strong>אורן רותם שיפוצים</strong>
+        <span>35 שנות ניסיון</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a href="tel:0507383985" class="nav-tel">📞 050-7383985</a>
+      <a href="https://wa.me/972507383985?text=שלום%20אורן%2C%20אשמח%20לקבל%20הצעת%20מחיר%20לשיפוץ"
+         class="btn btn-wa">💬 וואטסאפ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-topbar"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-inner">
+    <div class="container" style="text-align:center">
+
+      <div class="hero-badge">⭐ מומחה שיפוצים בכיר – מעל 35 שנה בשוק</div>
+
+      <h1 class="hero-h1">
+        <span class="hl">35 שנות ניסיון</span> בשיפוצים כלליים –<br>
+        ביצוע מושלם מהיסוד ועד הסוף
+      </h1>
+
+      <p class="hero-lead">
+        כל עבודות השיפוץ תחת קורת גג אחת – בלי להמתין לבעלי מקצוע.<br>
+        איכות ללא פשרות, אחריות אישית מלאה, שקט נפשי מובטח.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-orange btn-lg">📋 קבלת הצעת מחיר</a>
+        <a href="https://wa.me/972507383985?text=שלום%20אורן%2C%20אשמח%20לקבל%20הצעת%20מחיר%20לשיפוץ"
+           class="btn btn-wa btn-lg">💬 וואטסאפ מיידי</a>
+        <a href="tel:0507383985" class="btn btn-outline-d btn-lg">📞 050-7383985</a>
+      </div>
+
+      <!-- 4 Benefit Pills -->
+      <div class="hero-pills">
+        <div class="hero-pill"><span class="pill-icon">⏱️</span> עמידה בזמנים</div>
+        <div class="hero-pill"><span class="pill-icon">✨</span> עבודה נקייה</div>
+        <div class="hero-pill"><span class="pill-icon">🛡️</span> אחריות מלאה</div>
+        <div class="hero-pill"><span class="pill-icon">🤝</span> ליווי אישי</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    גלול למטה
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card r">
+        <div class="trust-icon">⏱️</div>
+        <div class="trust-title">עמידה בזמנים</div>
+        <div class="trust-desc">מחויבות ללוח זמנים מדויק ועמידה בכל יעד שנקבע</div>
+      </div>
+      <div class="trust-card r">
+        <div class="trust-icon">✨</div>
+        <div class="trust-title">עבודה נקייה</div>
+        <div class="trust-desc">סטנדרטים גבוהים עם תשומת לב לכל פרט קטן</div>
+      </div>
+      <div class="trust-card r">
+        <div class="trust-icon">🛡️</div>
+        <div class="trust-title">אחריות מלאה</div>
+        <div class="trust-desc">לוקחים אחריות על כל שלב בפרויקט מהתחלה ועד הסוף</div>
+      </div>
+      <div class="trust-card r">
+        <div class="trust-icon">🤝</div>
+        <div class="trust-title">ליווי אישי</div>
+        <div class="trust-desc">איש קשר אחד לכל הפרויקט – זמין, מקצועי ואמין</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section services">
+  <div class="container">
+    <div class="sec-head r">
+      <div class="tag">השירותים שלנו</div>
+      <h2 class="heading">כל מה שהדירה שלכם צריכה –<br>תחת קורת גג אחת</h2>
+      <p class="sub">ביצוע מקצועי ומלא לכל תחומי השיפוץ, ללא צורך בקבלנים נוספים</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card r"><div class="svc-icon">🔨</div><div class="svc-name">הריסה</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🧱</div><div class="svc-name">בנייה</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🏗️</div><div class="svc-name">טיח</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🎨</div><div class="svc-name">שפכטל וצבע</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">⬛</div><div class="svc-name">ריצוף וחיפוי</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">⚡</div><div class="svc-name">חשמל</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🚿</div><div class="svc-name">אינסטלציה</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🏠</div><div class="svc-name">גבס</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🚪</div><div class="svc-name">דלתות</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">❄️</div><div class="svc-name">מיזוג אוויר</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card r"><div class="svc-icon">🪟</div><div class="svc-name">חזיתות ארונות מטבח</div><div class="svc-desc">ביצוע מלא מקצה לקצה</div></div>
+      <div class="svc-card svc-cta r">
+        <div style="font-size:32px;margin-bottom:10px">📞</div>
+        <div class="svc-name">שירות נוסף?</div>
+        <div class="svc-desc">ייעוץ חינם ובלי התחייבות</div>
+        <a href="tel:0507383985" class="btn btn-orange" style="font-size:13px;padding:9px 18px">050-7383985</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="section adv">
+  <div class="container">
+    <div class="adv-grid">
+      <div>
+        <div class="tag r">למה לבחור בנו</div>
+        <h2 class="heading r">לא צריך לרדוף אחרי<br>בעלי מקצוע שונים</h2>
+        <p class="sub r" style="max-width:100%">
+          כשאתם בוחרים באורן רותם שיפוצים, אתם מקבלים קבלן אחד שמטפל בכל –
+          מהתכנון ועד המפתח.
+        </p>
+        <div class="adv-list">
+          <div class="adv-item r">
+            <div class="adv-icon">✅</div>
+            <div><div class="adv-title">קבלן אחד לכל הפרויקט</div><div class="adv-desc">כל בעלי המקצוע מנוהלים על ידי אורן רותם בלבד – שקט נפשי מלא</div></div>
+          </div>
+          <div class="adv-item r">
+            <div class="adv-icon">⚡</div>
+            <div><div class="adv-title">ביצוע מהיר יותר</div><div class="adv-desc">ללא עיכובים בין בעלי מקצוע – הצוות מתואם ומנוהל פנימית</div></div>
+          </div>
+          <div class="adv-item r">
+            <div class="adv-icon">💰</div>
+            <div><div class="adv-title">מחיר שקוף וסופי</div><div class="adv-desc">הצעת מחיר כוללת ללא הפתעות – מה שסוכם זה מה שמשולם</div></div>
+          </div>
+          <div class="adv-item r">
+            <div class="adv-icon">🛡️</div>
+            <div><div class="adv-title">אחריות אישית מלאה</div><div class="adv-desc">אורן רותם ערב אישית לאיכות העבודה ולעמידה בזמנים</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Image side (desktop only) -->
+      <div class="adv-imgs r">
+        <div class="adv-img p1">
+          <img src="images/g1.jpg" alt="ריצוף" onerror="this.style.display='none'">
+        </div>
+        <div class="adv-img p2">
+          <img src="images/g2.jpg" alt="אמבטיה" onerror="this.style.display='none'">
+        </div>
+        <div class="adv-img p3">
+          <img src="images/g9.jpg" alt="סלון" onerror="this.style.display='none'">
+        </div>
+        <div class="adv-badge">
+          <div class="adv-badge-num">35+</div>
+          <div class="adv-badge-lbl">שנות ניסיון</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="section gallery">
+  <div class="container">
+    <div class="sec-head center r">
+      <div class="tag">הפרויקטים שלנו</div>
+      <h2 class="heading white">עבודות שמדברות בעד עצמן</h2>
+      <p class="sub white center">כל תמונה מספרת סיפור של ביצוע מקצועי ותוצאות מושלמות</p>
+    </div>
+
+    <div class="gal-grid r">
+
+      <!-- 1: Light wood floor – wide -->
+      <div class="gi">
+        <div class="gi-inner c1">
+          <img src="images/g1.jpg" alt="ריצוף פרקט בהיר" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">ריצוף פרקט – גוון בהיר טבעי</div></div>
+      </div>
+
+      <!-- 2: Dark bathroom -->
+      <div class="gi">
+        <div class="gi-inner c2">
+          <img src="images/g2.jpg" alt="חדר אמבטיה מודרני" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">אמבטיה מודרנית – אריחים כהים</div></div>
+      </div>
+
+      <!-- 3: Dark shower -->
+      <div class="gi">
+        <div class="gi-inner c2">
+          <img src="images/g3.jpg" alt="מקלחת כהה" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">מקלחת פורמיסטית</div></div>
+      </div>
+
+      <!-- 4: Dark wood floor -->
+      <div class="gi">
+        <div class="gi-inner c4">
+          <img src="images/g4.jpg" alt="פרקט כהה" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">ריצוף פרקט – גוון כהה</div></div>
+      </div>
+
+      <!-- 5: White shower patterned floor -->
+      <div class="gi">
+        <div class="gi-inner c5">
+          <img src="images/g5.jpg" alt="מקלחת לבנה" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">מקלחת לבנה מינימליסטית</div></div>
+      </div>
+
+      <!-- 6: Balcony deck night -->
+      <div class="gi">
+        <div class="gi-inner c6">
+          <img src="images/g6.jpg" alt="מרפסת עץ" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">מרפסת עץ יוקרתית</div></div>
+      </div>
+
+      <!-- 7: Brick wall – wide -->
+      <div class="gi">
+        <div class="gi-inner c7">
+          <img src="images/g7.jpg" alt="קיר לבנים" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">קיר לבנים דקורטיבי</div></div>
+      </div>
+
+      <!-- 8: Beige shower -->
+      <div class="gi">
+        <div class="gi-inner c9">
+          <img src="images/g8.jpg" alt="מקלחת בהירה" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">חדר רחצה – גוון חמים</div></div>
+      </div>
+
+      <!-- 9: Blue LED living room -->
+      <div class="gi">
+        <div class="gi-inner c10">
+          <img src="images/g9.jpg" alt="סלון עם LED" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">סלון עם תאורת LED</div></div>
+      </div>
+
+      <!-- 10: Grand LED ceiling -->
+      <div class="gi">
+        <div class="gi-inner c10">
+          <img src="images/g10.jpg" alt="תקרה עם LED" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">תקרת גבס עם תאורת LED</div></div>
+      </div>
+
+      <!-- 11: Gray cement room – wide -->
+      <div class="gi">
+        <div class="gi-inner c11">
+          <img src="images/g11.jpg" alt="חדר טיח אפור" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">שפכטל אפור – גמר מינימליסטי</div></div>
+      </div>
+
+      <!-- 12: Basketball court 1 -->
+      <div class="gi">
+        <div class="gi-inner c12">
+          <img src="images/g12.jpg" alt="מגרש כדורסל" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">פרויקט ציבורי – מגרש כדורסל</div></div>
+      </div>
+
+      <!-- 13: Basketball court 2 – full width -->
+      <div class="gi">
+        <div class="gi-inner c13">
+          <img src="images/g13.jpg" alt="אולם ספורט" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="gi-overlay"><div class="gi-label">פרויקט גדול קנה מידה – אולם ספורט</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="section process">
+  <div class="container">
+    <div class="sec-head center r">
+      <div class="tag">איך זה עובד</div>
+      <h2 class="heading">3 צעדים פשוטים לדירת החלומות</h2>
+      <p class="sub center">תהליך ברור, שקוף ומנוהל מקצועית – בלי הפתעות</p>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step r">
+        <div class="proc-num">1</div>
+        <h3 class="proc-title">שיחת היכרות</h3>
+        <p class="proc-desc">נשמע את הצרכים שלכם, נבין את החזון ונעריך את היקף העבודה. ללא התחייבות, ללא עלות.</p>
+      </div>
+      <div class="proc-step r">
+        <div class="proc-num">2</div>
+        <h3 class="proc-title">תכנון והצעת מחיר</h3>
+        <p class="proc-desc">הצעת מחיר מפורטת ושקופה. לוח זמנים ברור, חומרים מפורטים, מחיר סופי ללא הפתעות.</p>
+      </div>
+      <div class="proc-step r">
+        <div class="proc-num">3</div>
+        <h3 class="proc-title">ביצוע מלא עד מפתח</h3>
+        <p class="proc-desc">נוציא לפועל את הפרויקט כולו – מהריסה ועד גמר. אורן רותם נמצא בכל שלב.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section testi">
+  <div class="container">
+    <div class="sec-head center r">
+      <div class="tag">לקוחות מרוצים</div>
+      <h2 class="heading">מה אומרים עלינו</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card r">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">אורן ביצע שיפוץ מלא לדירה שלנו – מחדרי האמבטיה ועד הסלון. התוצאה הייתה מדהימה! עמד בכל לוחות הזמנים ועבד בצורה נקייה ומסודרת. מומלץ בחום!</p>
+        <div class="testi-author">
+          <div class="testi-av">מ</div>
+          <div><div class="testi-name">משה כהן</div><div class="testi-loc">רמת גן</div></div>
+        </div>
+      </div>
+      <div class="testi-card r">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">לא האמנתי שיהיה כל כך קל לשפץ. קבלן אחד שמנהל הכל – זה שינה הכל! אורן זמין תמיד ומסביר כל שלב בתהליך. השיפוץ יצא בדיוק כמו שרצינו.</p>
+        <div class="testi-author">
+          <div class="testi-av">ר</div>
+          <div><div class="testi-name">רחל לוי</div><div class="testi-loc">פתח תקווה</div></div>
+        </div>
+      </div>
+      <div class="testi-card r">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">35 שנות ניסיון – זה נרגש! אורן ידע לפתור כל בעיה שנתקלנו בה. הדירה שלנו נראית כמו מגזין עיצוב. לא הייתי מאמין לתוצאה לפני שראיתי.</p>
+        <div class="testi-author">
+          <div class="testi-av">ד</div>
+          <div><div class="testi-name">דוד ישראלי</div><div class="testi-loc">תל אביב</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="cta-section" id="contact">
+  <div class="container cta-inner">
+    <div class="tag on-dark r" style="background:rgba(232,85,42,.1)">צרו קשר עכשיו</div>
+    <h2 class="cta-h2 r">
+      מתכננים שיפוץ?<br>
+      בואו נעשה את זה נכון מההתחלה
+    </h2>
+    <p class="cta-sub r">
+      35 שנות ניסיון, אחריות מלאה, ועמידה בזמנים.<br>
+      קבלו הצעת מחיר חינם ובלי התחייבות.
+    </p>
+    <div class="cta-btns r">
+      <a href="https://wa.me/972507383985?text=שלום%20אורן%2C%20אשמח%20לקבל%20הצעת%20מחיר%20לשיפוץ"
+         class="btn btn-wa btn-lg">💬 שלח וואטסאפ עכשיו</a>
+      <a href="tel:0507383985" class="btn btn-outline btn-lg">📞 התקשר: 050-7383985</a>
+    </div>
+    <div class="cta-tel r">
+      זמין גם בשיחה ישירה: <a href="tel:0507383985">050-7383985</a>
+    </div>
+    <div class="cta-trust r">
+      <div class="cta-trust-item"><span>✓</span> ייעוץ חינם ובלי התחייבות</div>
+      <div class="cta-trust-item"><span>✓</span> תגובה תוך שעה</div>
+      <div class="cta-trust-item"><span>✓</span> 35 שנות ניסיון</div>
+      <div class="cta-trust-item"><span>✓</span> אחריות מלאה על הביצוע</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">
+      <img src="logo.png" alt="אורן רותם שיפוצים" onerror="this.style.display='none'">
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-text">
+      אורן רותם שיפוצים | 35 שנות ניסיון בשיפוצים כלליים<br>
+      050-7383985 | זמינים לייעוץ ללא עלות
+    </p>
+    <div class="footer-links">
+      <a href="tel:0507383985">📞 050-7383985</a>
+      <a href="https://wa.me/972507383985">💬 וואטסאפ</a>
+    </div>
+    <p class="footer-text" style="margin-top:14px;font-size:12px">
+      © 2025 אורן רותם שיפוצים. כל הזכויות שמורות.
+    </p>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING WHATSAPP ═══ -->
+<a href="https://wa.me/972507383985?text=שלום%20אורן%2C%20אשמח%20לקבל%20הצעת%20מחיר%20לשיפוץ"
+   class="float-wa" aria-label="וואטסאפ">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="סגור">✕</button>
+  <button class="lb-arrow lb-prev" id="lbPrev" aria-label="הבא">&#x203A;</button>
+  <button class="lb-arrow lb-next" id="lbNext" aria-label="הקודם">&#x2039;</button>
+  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-img-wrap">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+</div>
+
+<!-- ═══ JS ═══ -->
+<script>
+  /* Nav scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* Scroll reveal with per-sibling stagger */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const siblings = [...el.parentElement.querySelectorAll(':scope > .r')];
+      const i = siblings.indexOf(el);
+      setTimeout(() => el.classList.add('in'), i * 80);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+  /* Smooth anchor scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* ── Lightbox ── */
+  const lb      = document.getElementById('lb');
+  const lbImg   = document.getElementById('lbImg');
+  const lbCap   = document.getElementById('lbCaption');
+  const lbCtr   = document.getElementById('lbCounter');
+
+  const items   = [...document.querySelectorAll('.gi')];
+  let current   = 0;
+
+  function getImgData(gi) {
+    const img = gi.querySelector('img');
+    const cap = gi.querySelector('.gi-label');
+    return {
+      src: img ? img.src : '',
+      alt: img ? img.alt : '',
+      cap: cap ? cap.textContent : ''
+    };
+  }
+
+  function openLb(index) {
+    current = index;
+    const d = getImgData(items[current]);
+    lbImg.src = d.src;
+    lbImg.alt = d.alt;
+    lbCap.textContent = d.cap;
+    lbCtr.textContent = (current + 1) + ' / ' + items.length;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { lbImg.src = ''; }, 300);
+  }
+
+  function navigate(dir) {
+    current = (current + dir + items.length) % items.length;
+    const d = getImgData(items[current]);
+    lbImg.style.opacity = '0';
+    setTimeout(() => {
+      lbImg.src = d.src;
+      lbImg.alt = d.alt;
+      lbCap.textContent = d.cap;
+      lbCtr.textContent = (current + 1) + ' / ' + items.length;
+      lbImg.style.opacity = '1';
+    }, 150);
+    lbImg.style.transition = 'opacity .15s';
+  }
+
+  items.forEach((gi, i) => gi.addEventListener('click', () => openLb(i)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => navigate(1));
+  document.getElementById('lbNext').addEventListener('click', () => navigate(-1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft')  navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+</script>
+
+</body>
+</html>
